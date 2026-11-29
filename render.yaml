@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: browser-sem-bloqueio-backend
+    name: openbrowser
     runtime: node
     plan: free
     buildCommand: npm install
