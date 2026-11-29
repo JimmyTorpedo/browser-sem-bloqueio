@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: browser-sem-bloqueio-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node --max-http-header-size=131072 uv-server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: HOME_TOKEN
+        generateValue: true

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="browser-shell">
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <div class="tabs-container" id="tabsContainer"></div>
+      <button class="icon-btn new-tab-btn" id="newTabBtn" title="New Tab">+</button>
+    </div>
+
+    <!-- Navigation Toolbar -->
+    <div class="toolbar">
+      <div class="nav-controls">
+        <button class="icon-btn" id="backBtn" title="Back">&#8592;</button>
+        <button class="icon-btn" id="forwardBtn" title="Forward">&#8594;</button>
+        <button class="icon-btn" id="reloadBtn" title="Reload">&#8635;</button>
+        <button class="icon-btn" id="homeBtn" title="Google Home">&#8962;</button>
+      </div>
+
+      <form class="address-form" id="addressForm" autocomplete="off">
+        <input
+          type="text"
+          id="addressInput"
+          class="address-input"
+          placeholder="Search Google or enter any website URL..."
+          spellcheck="false"
+        />
+        <button type="submit" class="go-btn">Go</button>
+      </form>
+
+      <div class="right-controls">
+        <span class="status-dot" id="statusDot" title="Connecting..."></span>
+        <button class="action-btn" id="qualityBtn" title="Toggle Fast (low latency) vs HD quality">
+          Fast
+        </button>
+        <button class="action-btn" id="popupBtn" title="Toggle blocking ad popups">
+          Popups: Off
+        </button>
+        <button class="action-btn danger" id="clearSessionBtn" title="Clear all cookies, cache, and tabs">
+          Clear Session
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Remote Chrome Viewport -->
+    <div class="viewport" id="viewport">
+      <canvas id="screen" class="screen-canvas" tabindex="0"></canvas>
+      <div class="overlay" id="overlay">Connecting to Remote Browser...</div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

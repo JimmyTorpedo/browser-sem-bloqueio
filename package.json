@@ -1,0 +1,17 @@
+{
+  "name": "stealth-web-proxy",
+  "version": "1.0.0",
+  "description": "Self-hosted web proxy with tabbed browser UI and URL masking",
+  "main": "uv-server.js",
+  "scripts": {
+    "start": "node --max-http-header-size=131072 uv-server.js",
+    "start:remote-chrome": "node browser-server.js"
+  },
+  "dependencies": {
+    "@mercuryworkshop/bare-as-module3": "^2.2.5",
+    "@mercuryworkshop/bare-mux": "^2.1.9",
+    "@titaniumnetwork-dev/ultraviolet": "^3.2.10",
+    "@tomphttp/bare-server-node": "^2.0.6",
+    "ws": "^8.23.1"
+  }
+}

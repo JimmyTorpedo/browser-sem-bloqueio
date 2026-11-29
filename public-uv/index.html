@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/baremux/index.js"></script>
+  <script src="/uv/uv.bundle.js"></script>
+  <script src="/uv/uv.config.js"></script>
+</head>
+<body>
+  <div class="browser-shell">
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <div class="tabs-container" id="tabsContainer"></div>
+      <button class="icon-btn new-tab-btn" id="newTabBtn" title="New Tab">+</button>
+    </div>
+
+    <!-- Navigation Toolbar -->
+    <div class="toolbar">
+      <div class="nav-controls">
+        <button class="icon-btn" id="backBtn" title="Back">&#8592;</button>
+        <button class="icon-btn" id="forwardBtn" title="Forward">&#8594;</button>
+        <button class="icon-btn" id="reloadBtn" title="Reload">&#8635;</button>
+        <button class="icon-btn" id="homeBtn" title="Home">&#8962;</button>
+      </div>
+
+      <form class="address-form" id="addressForm" autocomplete="off">
+        <select id="engineSelect" class="engine-select" title="Search Engine">
+          <option value="ddg" selected>DDG</option>
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+        </select>
+        <input
+          type="text"
+          id="addressInput"
+          class="address-input"
+          placeholder="Search DuckDuckGo or enter any website URL..."
+          spellcheck="false"
+        />
+      </form>
+
+      <div class="right-controls">
+        <button class="icon-btn" id="fullscreenBtn" title="Toggle Fullscreen">
+          &#x26F6;
+        </button>
+      </div>
+    </div>
+
+    <!-- Viewport -->
+    <div class="viewport" id="viewport">
+      <div class="home-screen" id="homeScreen">
+        <div class="home-card">
+          <h1 class="brand-logo">Browser sem bloqueio</h1>
+
+          <form class="home-search-form" id="homeSearchForm" autocomplete="off">
+            <div class="search-box-wrap">
+              <div class="search-pill">
+                <span class="search-icon" aria-hidden="true">&#128269;</span>
+                <input
+                  type="text"
+                  id="homeSearchInput"
+                  class="home-search-input"
+                  placeholder="Search DuckDuckGo or type a URL"
+                  autofocus
+                  spellcheck="false"
+                />
+              </div>
+              <ul class="suggestions-list" id="suggestionsList" hidden></ul>
+            </div>
+
+            <div class="search-actions">
+              <button type="submit" class="search-action-btn">Search</button>
+              <button type="button" class="search-action-btn" id="luckyBtn">I'm Feeling Lucky</button>
+            </div>
+          </form>
+
+          <p class="error-banner" id="errorBanner" hidden></p>
+        </div>
+      </div>
+
+      <div class="iframes-container" id="iframesContainer"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

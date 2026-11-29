@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="browser-shell">
+    <!-- Tab strip -->
+    <div class="tab-bar" id="tabBar">
+      <div class="tabs-container" id="tabsContainer"></div>
+      <button class="icon-btn new-tab-btn" id="newTabBtn" title="New Tab">+</button>
+    </div>
+
+    <!-- Navigation toolbar -->
+    <div class="toolbar">
+      <div class="nav-controls">
+        <button class="icon-btn" id="backBtn" title="Back" disabled>&#8592;</button>
+        <button class="icon-btn" id="forwardBtn" title="Forward" disabled>&#8594;</button>
+        <button class="icon-btn" id="reloadBtn" title="Reload">&#8635;</button>
+        <button class="icon-btn" id="homeBtn" title="Home">&#8962;</button>
+      </div>
+
+      <form class="address-form" id="addressForm" autocomplete="off">
+        <select id="engineSelect" class="engine-select" title="Search Engine">
+          <option value="google" selected>Google</option>
+          <option value="ddg">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+          <option value="wiki">Wikipedia</option>
+        </select>
+        <input
+          type="text"
+          id="addressInput"
+          class="address-input"
+          placeholder="Search Google or enter a URL..."
+          spellcheck="false"
+        />
+        <button type="submit" class="go-btn">Go</button>
+      </form>
+
+      <div class="right-controls">
+        <button class="action-btn danger" id="clearSessionBtn" title="Clear cookies and close all tabs">
+          Clear Session
+        </button>
+      </div>
+    </div>
+
+    <!-- Viewport area: holds Home screen or active tab iframe -->
+    <div class="viewport" id="viewport">
+      <div class="home-screen" id="homeScreen">
+        <div class="home-card">
+          <h1 class="home-title">Private Web Proxy</h1>
+          <p class="home-subtitle">
+            Browse and search inside this window. Your device's browser history only sees this proxy's address.
+          </p>
+
+          <form class="home-search-form" id="homeSearchForm" autocomplete="off">
+            <input
+              type="text"
+              id="homeSearchInput"
+              class="home-search-input"
+              placeholder="Search Google or type any website URL..."
+              autofocus
+              spellcheck="false"
+            />
+            <button type="submit" class="home-search-btn">Search</button>
+          </form>
+
+          <div class="quick-links">
+            <button type="button" class="chip" data-url="https://www.google.com">Google</button>
+            <button type="button" class="chip" data-url="https://html.duckduckgo.com/html/">DuckDuckGo</button>
+            <button type="button" class="chip" data-url="https://en.wikipedia.org">Wikipedia</button>
+            <button type="button" class="chip" data-url="https://news.ycombinator.com">Hacker News</button>
+            <button type="button" class="chip" data-url="https://www.reddit.com">Reddit</button>
+          </div>
+
+          <div class="lan-box" id="lanBox" hidden>
+            <span class="lan-label">Open on another PC (same Wi-Fi/LAN):</span>
+            <div class="lan-urls" id="lanUrls"></div>
+          </div>
+
+          <p class="tip-note">
+            Tip: If Google shows a CAPTCHA or blocks a proxied search, switch the engine dropdown in the top bar to <strong>DuckDuckGo</strong> or <strong>Bing</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="iframes-container" id="iframesContainer"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
