@@ -66,20 +66,16 @@
       // fallback to same origin
     }
 
-    // Single-server mode (local PC or running directly on cloud host)
-    if (!cloudUrl) {
-      activeApiBase = '';
-      return location.origin + '/bare/';
-    }
+    const discoveryBase = cloudUrl || location.origin;
 
-    // Hybrid mode: check if Home PC is online first, otherwise fall back to Cloud
+    // Hybrid check: ask the cloud/origin server if a Home PC backend is online
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 3000);
-      const info = await fetch(cloudUrl + '/api/backends', { signal: ctrl.signal }).then((r) => r.json());
+      const timer = setTimeout(() => ctrl.abort(), 2500);
+      const info = await fetch(discoveryBase + '/api/backends', { signal: ctrl.signal }).then((r) => r.json());
       clearTimeout(timer);
 
-      if (info && info.homeUrl) {
+      if (info && info.homeUrl && info.homeUrl !== location.origin) {
         const homeAlive = await pingBare(info.homeUrl, 2000);
         if (homeAlive) {
           activeApiBase = info.homeUrl.replace(/\/$/, '');
@@ -87,11 +83,11 @@
         }
       }
     } catch {
-      // cloud discovery failed or home offline; fall through to cloudUrl
+      // discovery failed or home offline; fall through to cloud/origin
     }
 
     activeApiBase = cloudUrl;
-    return cloudUrl + '/bare/';
+    return (cloudUrl || location.origin) + '/bare/';
   }
 
   async function initProxyEngine() {
